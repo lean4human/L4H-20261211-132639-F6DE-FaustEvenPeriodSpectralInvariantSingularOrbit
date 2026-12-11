@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q=2m$ with $m\\ge 4$. The value $q$ is a period of the potential and may be a multiple of its least period. Write $x=(x_1,\\ldots,x_m)$ and set\n$$\nU(x)=(x_1,\\ldots,x_m,-x_m,\\ldots,-x_1).\n$$",
+      "id": "even-period-and-potential",
+      "lean_fragment": "  ∀ m : ℕ, 4 ≤ m →\n    let q := 2 * m\n    let R := MvPolynomial (Fin m) ℂ\n    let potential : Fin q → R := fun j =>\n      if h : j.val < m then MvPolynomial.X ⟨j.val, h⟩\n      else\n        -MvPolynomial.X ⟨2 * m - 1 - j.val, by\n          have hj : j.val < 2 * m := j.isLt\n          omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a $q$-tuple $W$, let $L_W=L_W(1)$ be the Floquet matrix at parameter one. Its diagonal is $W$, its entries between cyclically adjacent sites are one, and all other entries are zero. Write $D_W(\\lambda)=\\det(L_W-\\lambda I_q)$ and $\\zeta_U(\\lambda)=D_{U(x)}(\\lambda)-D_0(\\lambda)$. In $R=\\mathbb C[x_1,\\ldots,x_m]$ take",
+      "id": "floquet-determinant",
+      "lean_fragment": "    let characteristicPolynomial : (Fin q → R) → Polynomial R := fun values =>\n      let floquet : Matrix (Fin q) (Fin q) R := fun i j =>\n        if i = j then values i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0\n      ((floquet.map (Polynomial.C (R := R))) -\n        (Polynomial.X : Polynomial R) • (1 : Matrix (Fin q) (Fin q) (Polynomial R))).det\n    let difference := characteristicPolynomial potential - characteristicPolynomial (fun _ => 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a $q$-tuple $W$, let $L_W=L_W(1)$ be the Floquet matrix at parameter one. Its diagonal is $W$, its entries between cyclically adjacent sites are one, and all other entries are zero. Write $D_W(\\lambda)=\\det(L_W-\\lambda I_q)$ and $\\zeta_U(\\lambda)=D_{U(x)}(\\lambda)-D_0(\\lambda)$. In $R=\\mathbb C[x_1,\\ldots,x_m]$ take\n$$\np_k'=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U(\\lambda)\n\\quad(1\\le k\\le m),\n\\qquad\nI'=\\langle p'_1,\\ldots,p'_m\\rangle.\n$$\nThe coefficient operator $[\\lambda^j]$ extracts the coefficient of $\\lambda^j$. The set $V(I')\\subseteq\\mathbb C^m$ consists of the common zeros of these generators. For $v\\in V(I')$, write $\\mathfrak m_v$ for the maximal ideal of $R/I'$ at $v$. The scheme is zero-dimensional, so its multiplicity at $v$ is $\\mu(v)=\\dim_{\\mathbb C}((R/I')_{\\mathfrak m_v})$, using the defining ideal of the scheme. A point is singular exactly when $\\mu(v)>1$. Complex conjugation acts coordinatewise.",
+      "id": "specialized-ideal",
+      "lean_fragment": "    let difference := characteristicPolynomial potential - characteristicPolynomial (fun _ => 0)\n    let invariant : Fin m → R := fun k =>\n      (-1) ^ (q + (k.val + 1)) * difference.coeff (q - 2 * (k.val + 1))\n    let spectralIdeal : Ideal R := Ideal.span (Set.range invariant)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient operator $[\\lambda^j]$ extracts the coefficient of $\\lambda^j$. The set $V(I')\\subseteq\\mathbb C^m$ consists of the common zeros of these generators. For $v\\in V(I')$, write $\\mathfrak m_v$ for the maximal ideal of $R/I'$ at $v$. The scheme is zero-dimensional, so its multiplicity at $v$ is $\\mu(v)=\\dim_{\\mathbb C}((R/I')_{\\mathfrak m_v})$, using the defining ideal of the scheme. A point is singular exactly when $\\mu(v)>1$. Complex conjugation acts coordinatewise.",
+      "id": "local-multiplicity",
+      "lean_fragment": "    let multiplicity : (Fin m → ℂ) → ℕ := fun u =>\n      let pointIdeal : Ideal R := Ideal.span (Set.range (fun j : Fin m =>\n        MvPolynomial.X j - MvPolynomial.C (u j)))\n      -- The degree from Corollary 4.7 bounds the length of each local factor.\n      let degreeBound := 2 ^ m * m.factorial\n      Module.finrank ℂ (R ⧸ (spectralIdeal ⊔ pointIdeal ^ degreeBound))\n    let nonzeroSingular : (Fin m → ℂ) → Prop := fun u =>\n      u ≠ 0 ∧ (∀ k : Fin m, MvPolynomial.eval u (invariant k) = 0) ∧\n        1 < multiplicity u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every even period $q=2m>6$, there exists $u\\in V(I')\\setminus\\{0\\}$ such that\n$$\n\\{v\\in V(I')\\setminus\\{0\\}:\\mu(v)>1\\}\n=\\{u,-u,\\overline{u},-\\overline{u}\\},\n\\qquad\n\\mu(u)=2^{m-2}.\n$$\nHere $\\mu(v)$ is the local multiplicity of the specialized scheme. Thus the claim requires a single orbit of nonzero singular points under negation and complex conjugation, with the stated multiplicity.",
+      "id": "unique-singular-orbit",
+      "lean_fragment": "    let nonzeroSingular : (Fin m → ℂ) → Prop := fun u =>\n      u ≠ 0 ∧ (∀ k : Fin m, MvPolynomial.eval u (invariant k) = 0) ∧\n        1 < multiplicity u\n    ∃ u : Fin m → ℂ, multiplicity u = 2 ^ (m - 2) ∧\n      ∀ v : Fin m → ℂ, nonzeroSingular v ↔\n        v = u ∨ v = -u ∨ v = (fun j => star (u j)) ∨ v = (fun j => -(star (u j)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture specifies the entire set of nonzero singular points for every even period greater than six. It predicts one orbit under negation and complex conjugation and a local multiplicity equal to two raised to the exponent given by half the period minus two.",
+      "credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos, and Aaryan Sharma posed this even-period clause in Section Five, Conjecture Three, of the first arXiv version from February 2026. Their fourth section defines the specialized spectral ideal and gives its degree. Table Two presents their computations.",
+      "motivation": "The small-period computations in Table Two suggest a uniform description of the singular points away from the origin in the antisymmetric isospectral scheme.",
+      "statement": "For every even period $q=2m>6$, there exists $u\\in V(I')\\setminus\\{0\\}$ such that\n$$\n\\{v\\in V(I')\\setminus\\{0\\}:\\mu(v)>1\\}\n=\\{u,-u,\\overline{u},-\\overline{u}\\},\n\\qquad\n\\mu(u)=2^{m-2}.\n$$\nHere $\\mu(v)$ is the local multiplicity of the specialized scheme. Thus the claim requires a single orbit of nonzero singular points under negation and complex conjugation, with the stated multiplicity.",
+      "title": "The Singular Orbit of Even-Period Antisymmetric Spectral Invariants"
+    },
+    "zh": {
+      "contribution": "这一猜想刻画每个大于六的偶周期下的全部非零奇异点。它断言这些点在取负与逐坐标复共轭下恰成一条轨道，局部重数是以二为底、以周期的一半减二为指数的幂。",
+      "credit": "Matthew Faust、Leo Friedman、Gavin O’Malley、Rolando Ramos 和 Aaryan Sharma 在二〇二六年二月的 arXiv 第一版第五节猜想三中提出该偶周期子命题。他们在第四节定义特化谱理想并求得其次数，在表二记录了计算结果。",
+      "motivation": "表二的小周期计算显示，与零势 Floquet 等谱的反对称势所构成的概形，其原点之外的奇异点或有统一规律。",
+      "statement": "对每个偶周期 $q=2m>6$，都存在 $u\\in V(I')\\setminus\\{0\\}$，使得\n$$\n\\{v\\in V(I')\\setminus\\{0\\}:\\mu(v)>1\\}\n=\\{u,-u,\\overline{u},-\\overline{u}\\},\n\\qquad\n\\mu(u)=2^{m-2}.\n$$\n这里 $\\mu(v)$ 是特化概形在点 $v$ 处的局部重数。也就是说，非零奇异点在取负与复共轭的作用下恰成一个轨道，其重数为上式所给的值。",
+      "title": "偶周期反对称谱不变量的奇异点轨道"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132639-F6DE-FaustEvenPeriodSpectralInvariantSingularOrbit",
+  "review_scope": {
+    "boundary_cases": "Eight is the first allowed period. The orbit is a set, which admits coincidences under the indicated symmetries. The origin is excluded from the singular locus in the claim.",
+    "correspondence": {
+      "conclusion": "For each allowed period there exists a representative whose negation and coordinatewise conjugates exhaust the nonzero singular points. Its scheme multiplicity is two to the power whose exponent is the half period minus two.",
+      "correspondence": "The bidirectional membership test in Lean is equality with the symmetry orbit in the manuscript. Applying the reverse implication at the representative proves its nonzeroness, membership, and singularity. The quotient by the powered point ideal computes the dimension of the localized factor.",
+      "definitions": "The target follows the cyclic Floquet matrix and characteristic determinant in Section Two and the even antisymmetric specialization, signed coefficients, and ideal in Section Four. Section Three defines the multiplicity using the scheme of the defining ideal.",
+      "hypotheses": "The parameter ranges over natural half periods at least four and the coordinates are complex. Periodicity is invariance by translation through the given period, which permits repetition of a shorter period.",
+      "reviewer": "site-review-MsZ66qIyEpEW3XLv61iMii5Jar2qlFliAk5sDf4EkkI",
+      "scope": "This is the independently quantified even-period clause of Conjecture Three. The adjacent odd-period regularity and origin-multiplicity claims are separate statements. Conjectures One and Two on page nine concern existence with specified reflection behavior.",
+      "source_statement": "The first arXiv version on page eleven poses the even-period clause of Conjecture Three immediately after Table Two. The convention on page ten says that the solutions under discussion are nonzero and refers the reader to Remark Four for specialized symmetries."
+    },
+    "dependencies": "Equation Three fixes the determinant sign convention. Corollary Four dot Five gives the vanishing skipped coefficients. Corollary Four dot Seven gives zero dimension and the total length used to isolate the local factor. Remark Four points to the negation and conjugation lemmas.",
+    "domains": "The period is twice a natural number and the affine coordinates, polynomial coefficients, and local dimension are over the complex numbers.",
+    "nonvacuity": "An existential representative is required for each period, and reflexive equality places it in the orbit. The orbit clause requires a nonzero singular point even in periods where existence is unknown.",
+    "preparer": "site-publication-26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
+    "reviewer": "site-review-MsZ66qIyEpEW3XLv61iMii5Jar2qlFliAk5sDf4EkkI",
+    "source_sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc",
+    "target_digest": "8f0e10d656acc434aed35b036ec5bd14db4065dd55049c317abddaef45dc1420"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Faust",
+      "Leo Friedman",
+      "Gavin O’Malley",
+      "Rolando Ramos",
+      "Aaryan Sharma"
+    ],
+    "locator": "Section Five, Conjecture Three, even-period clause after Table Two, page eleven",
+    "path": "README.md",
+    "prior_credit": "The five authors proposed this assertion in the first version of their paper. They defined the specialized spectral ideal and proved its degree in Section Four. Table Two records their computations at small periods.",
+    "revision": "26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
+    "sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc"
+  },
+  "source_digest": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc",
+  "sources": {
+    "README.md": {
+      "sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 4 ≤ m →\n    let q := 2 * m\n    let R := MvPolynomial (Fin m) ℂ\n    let potential : Fin q → R := fun j =>\n      if h : j.val < m then MvPolynomial.X ⟨j.val, h⟩\n      else\n        -MvPolynomial.X ⟨2 * m - 1 - j.val, by\n          have hj : j.val < 2 * m := j.isLt\n          omega⟩\n    let characteristicPolynomial : (Fin q → R) → Polynomial R := fun values =>\n      let floquet : Matrix (Fin q) (Fin q) R := fun i j =>\n        if i = j then values i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0\n      ((floquet.map (Polynomial.C (R := R))) -\n        (Polynomial.X : Polynomial R) • (1 : Matrix (Fin q) (Fin q) (Polynomial R))).det\n    let difference := characteristicPolynomial potential - characteristicPolynomial (fun _ => 0)\n    let invariant : Fin m → R := fun k =>\n      (-1) ^ (q + (k.val + 1)) * difference.coeff (q - 2 * (k.val + 1))\n    let spectralIdeal : Ideal R := Ideal.span (Set.range invariant)\n    let multiplicity : (Fin m → ℂ) → ℕ := fun u =>\n      let pointIdeal : Ideal R := Ideal.span (Set.range (fun j : Fin m =>\n        MvPolynomial.X j - MvPolynomial.C (u j)))\n      -- The degree from Corollary 4.7 bounds the length of each local factor.\n      let degreeBound := 2 ^ m * m.factorial\n      Module.finrank ℂ (R ⧸ (spectralIdeal ⊔ pointIdeal ^ degreeBound))\n    let nonzeroSingular : (Fin m → ℂ) → Prop := fun u =>\n      u ≠ 0 ∧ (∀ k : Fin m, MvPolynomial.eval u (invariant k) = 0) ∧\n        1 < multiplicity u\n    ∃ u : Fin m → ℂ, multiplicity u = 2 ^ (m - 2) ∧\n      ∀ v : Fin m → ℂ, nonzeroSingular v ↔\n        v = u ∨ v = -u ∨ v = (fun j => star (u j)) ∨ v = (fun j => -(star (u j)))\n",
+    "state": "preparing",
+    "target_digest": "8f0e10d656acc434aed35b036ec5bd14db4065dd55049c317abddaef45dc1420"
+  },
+  "target_id": "proposition"
+}
