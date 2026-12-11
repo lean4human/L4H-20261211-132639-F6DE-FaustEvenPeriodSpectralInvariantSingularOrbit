@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-132639-F6DE-FaustEvenPeriodSpectralInvariantSingularOrbit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even period $q=2m>6$, there exists $u\\in V(I')\\setminus\\{0\\}$ such that\n$$\n\\{v\\in V(I')\\setminus\\{0\\}:\\mu(v)>1\\}\n=\\{u,-u,\\overline{u},-\\overline{u}\\},\n\\qquad\n\\mu(u)=2^{m-2}.\n$$\nHere $\\mu(v)$ is the local multiplicity of the specialized scheme. Thus the claim requires a single orbit of nonzero singular points under negation and complex conjugation, with the stated multiplicity.",
+          "title": "The Singular Orbit of Even-Period Antisymmetric Spectral Invariants",
+          "value": "The assertion describes the singular locus away from the origin in a finite spectral scheme of antisymmetric potentials with the free Floquet spectrum. It specifies both the symmetry orbit and the local scheme multiplicity."
+        },
+        "zh": {
+          "statement": "对每个偶周期 $q=2m>6$，都存在 $u\\in V(I')\\setminus\\{0\\}$，使得\n$$\n\\{v\\in V(I')\\setminus\\{0\\}:\\mu(v)>1\\}\n=\\{u,-u,\\overline{u},-\\overline{u}\\},\n\\qquad\n\\mu(u)=2^{m-2}.\n$$\n这里 $\\mu(v)$ 是特化概形在点 $v$ 处的局部重数。也就是说，非零奇异点在取负与复共轭的作用下恰成一个轨道，其重数为上式所给的值。",
+          "title": "偶周期反对称谱不变量的奇异点轨道",
+          "value": "这一断言描述了具有自由 Floquet 谱的反对称势所对应的有限谱概形在原点之外的奇异点，具体给出其对称轨道与局部概形重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Faust",
+          "Leo Friedman",
+          "Gavin O’Malley",
+          "Rolando Ramos",
+          "Aaryan Sharma"
+        ],
+        "locator": "Section Five, Conjecture Three, even-period clause after Table Two, page eleven",
+        "path": "README.md",
+        "prior_credit": "The five authors proposed this assertion in the first version of their paper. They defined the specialized spectral ideal and proved its degree in Section Four. Table Two records their computations at small periods.",
+        "revision": "26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
+        "sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc"
+      },
+      "state": "preparing",
+      "target_digest": "8f0e10d656acc434aed35b036ec5bd14db4065dd55049c317abddaef45dc1420"
+    }
+  }
 }
