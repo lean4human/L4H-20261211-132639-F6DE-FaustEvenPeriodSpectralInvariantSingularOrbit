@@ -24,6 +24,30 @@
           "value": "这一断言描述了具有自由 Floquet 谱的反对称势所对应的有限谱概形在原点之外的奇异点，具体给出其对称轨道与局部概形重数。"
         }
       },
+      "review": {
+        "boundary_cases": "Eight is the first allowed period. The orbit is a set, which admits coincidences under the indicated symmetries. The origin is excluded from the singular locus in the claim.",
+        "correspondence": {
+          "conclusion": "For each allowed period there exists a representative whose negation and coordinatewise conjugates exhaust the nonzero singular points. Its scheme multiplicity is two to the power whose exponent is the half period minus two.",
+          "correspondence": "The bidirectional membership test in Lean is equality with the symmetry orbit in the manuscript. Applying the reverse implication at the representative proves its nonzeroness, membership, and singularity. The quotient by the powered point ideal computes the dimension of the localized factor.",
+          "definitions": "The target follows the cyclic Floquet matrix and characteristic determinant in Section Two and the even antisymmetric specialization, signed coefficients, and ideal in Section Four. Section Three defines the multiplicity using the scheme of the defining ideal.",
+          "hypotheses": "The parameter ranges over natural half periods at least four and the coordinates are complex. Periodicity is invariance by translation through the given period, which permits repetition of a shorter period.",
+          "reviewer": "site-review-MsZ66qIyEpEW3XLv61iMii5Jar2qlFliAk5sDf4EkkI",
+          "scope": "This is the independently quantified even-period clause of Conjecture Three. The adjacent odd-period regularity and origin-multiplicity claims are separate statements. Conjectures One and Two on page nine concern existence with specified reflection behavior.",
+          "source_statement": "The first arXiv version on page eleven poses the even-period clause of Conjecture Three immediately after Table Two. The convention on page ten says that the solutions under discussion are nonzero and refers the reader to Remark Four for specialized symmetries."
+        },
+        "dependencies": "Equation Three fixes the determinant sign convention. Corollary Four dot Five gives the vanishing skipped coefficients. Corollary Four dot Seven gives zero dimension and the total length used to isolate the local factor. Remark Four points to the negation and conjugation lemmas.",
+        "domains": "The period is twice a natural number and the affine coordinates, polynomial coefficients, and local dimension are over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "921174ae24c31d14a71269d2f97e48f0f5815377175197c8dac83adf9b5d308c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1574b413f4c2c5df2833cd37941f9df98950e822a2befa219d5e9c62e52bfa45"
+        },
+        "nonvacuity": "An existential representative is required for each period, and reflexive equality places it in the orbit. The orbit clause requires a nonzero singular point even in periods where existence is unknown.",
+        "preparer": "site-publication-26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
+        "reviewer": "site-review-MsZ66qIyEpEW3XLv61iMii5Jar2qlFliAk5sDf4EkkI",
+        "source_sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc",
+        "target_digest": "8f0e10d656acc434aed35b036ec5bd14db4065dd55049c317abddaef45dc1420"
+      },
       "source": {
         "authors": [
           "Matthew Faust",
@@ -38,7 +62,7 @@
         "revision": "26ecc5db94f6e2766b466fe3cf5f8967fa5b4a1e",
         "sha256": "f4f9da3fe9c8969c99b385e43b095234c9ae8240acc74d6c2ddfcf4a123388dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f0e10d656acc434aed35b036ec5bd14db4065dd55049c317abddaef45dc1420"
     }
   }
